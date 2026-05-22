@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jhinx Digital Limited — Software & Technology</title>
+<meta name="description" content="Jhinx Digital Limited builds world-class mobile apps and technology products. Based globally, we turn bold ideas into polished digital realities."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#060606;
+  --ink2:#0e0e0e;
+  --ink3:#161616;
+  --ink4:#1e1e1e;
+  --gold:#BF953F;
+  --gold2:#D4AF5A;
+  --gold3:#FCF6BA;
+  --goldm:rgba(191,149,63,0.14);
+  --goldb:rgba(191,149,63,0.2);
+  --goldb2:rgba(191,149,63,0.35);
+  --w:#fff;
+  --dim:#6b6050;
+  --dim2:#8a7d6a;
+  --dim3:#b0a08a;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--ink);color:var(--w);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ─── CURSOR ─────────────────────────── */
+body{cursor:none}
+#cur{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s,background .15s}
+#cur2{position:fixed;width:36px;height:36px;border:1px solid var(--goldb2);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .08s,top .08s,transform .2s}
+#cur.click{transform:translate(-50%,-50%) scale(2.5)}
+#cur2.hover{transform:translate(-50%,-50%) scale(1.6);border-color:var(--gold)}
+
+/* ─── NAV ─────────────────────────── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:68px;
+  background:rgba(6,6,6,.88);
+  backdrop-filter:blur(24px) saturate(1.4);
+  border-bottom:1px solid rgba(191,149,63,.08);
+}
+.hlogo{
+  font-family:var(--serif);font-size:1.22rem;font-weight:700;
+  color:var(--w);text-decoration:none;letter-spacing:.01em;
+  display:flex;align-items:center;gap:3px
+}
+.hlogo em{color:var(--gold);font-style:normal}
+.hlogo sup{font-family:var(--mono);font-size:.55rem;color:var(--gold2);margin-left:2px;margin-top:-6px;opacity:.7}
+nav{display:flex;align-items:center;gap:36px}
+nav a{font-size:.8rem;font-weight:500;color:var(--dim3);text-decoration:none;letter-spacing:.04em;text-transform:uppercase;transition:color .2s}
+nav a:hover{color:var(--gold2)}
+.hcta{
+  font-family:var(--sans);font-size:.78rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:9px 22px;border-radius:4px;
+  background:transparent;border:1px solid var(--goldb2);
+  color:var(--gold2);cursor:none;transition:all .22s;text-decoration:none
+}
+.hcta:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+
+/* ─── HERO ─────────────────────────── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 5vw 80px;
+  position:relative;overflow:hidden;
+}
+.hero-noise{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity:.4;pointer-events:none
+}
+.hero-line{
+  position:absolute;left:5vw;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,transparent,var(--goldb),transparent);
+  opacity:.5
+}
+.hero-line2{
+  position:absolute;right:5vw;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,transparent,var(--goldb),transparent);
+  opacity:.3
+}
+.hero-glow{
+  position:absolute;top:-20%;left:30%;
+  width:700px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(191,149,63,.07) 0%,transparent 68%);
+  pointer-events:none
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 420px;
+  gap:80px;align-items:center;width:100%;max-width:1280px;margin:0 auto
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:28px;
+  font-family:var(--mono);font-size:.7rem;color:var(--gold2);
+  letter-spacing:.1em;text-transform:uppercase
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold)}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(3.2rem,5.5vw,5.4rem);
+  font-weight:900;line-height:1.02;
+  letter-spacing:-.02em;margin-bottom:28px;
+}
+.hero h1 .g{
+  font-style:italic;
+  background:linear-gradient(100deg,var(--gold) 0%,var(--gold3) 55%,var(--gold2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.hero-sub{
+  font-size:1rem;font-weight:300;line-height:1.8;
+  color:var(--dim3);max-width:480px;margin-bottom:48px
+}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-g{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.82rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  padding:14px 28px;border-radius:4px;cursor:none;text-decoration:none;
+  background:linear-gradient(135deg,var(--gold),#a07830);
+  color:var(--ink);transition:all .22s;border:none
+}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(191,149,63,.28)}
+.btn-o{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.82rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+  padding:14px 28px;border-radius:4px;cursor:none;text-decoration:none;
+  background:transparent;color:var(--dim3);border:1px solid rgba(255,255,255,.1);transition:all .22s
+}
+.btn-o:hover{border-color:var(--goldb2);color:var(--gold2);transform:translateY(-2px)}
+.hero-right{position:relative}
+.hero-card{
+  background:var(--ink3);border:1px solid rgba(191,149,63,.12);
+  border-radius:14px;padding:36px;position:relative;overflow:hidden
+}
+.hero-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)
+}
+.hc-label{font-family:var(--mono);font-size:.65rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+.hc-stat{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.05)}
+.hc-stat:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.hc-n{font-family:var(--serif);font-size:2.4rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1
+}
+.hc-d{font-size:.8rem;color:var(--dim2);margin-top:4px;font-weight:300}
+.hero-since{
+  margin-top:16px;
+  font-family:var(--mono);font-size:.65rem;color:var(--dim);
+  letter-spacing:.08em;text-align:center
+}
+
+/* ─── MARQUEE ─────────────────────────── */
+.marquee-wrap{
+  border-top:1px solid rgba(191,149,63,.1);
+  border-bottom:1px solid rgba(191,149,63,.1);
+  padding:14px 0;overflow:hidden;
+  background:var(--ink2)
+}
+.marquee-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:marquee 28s linear infinite
+}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  font-family:var(--mono);font-size:.68rem;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+  padding:0 28px;display:flex;align-items:center;gap:12px
+}
+.marquee-dot{width:4px;height:4px;background:var(--gold);border-radius:50%;opacity:.6}
+
+/* ─── SECTION BASE ─────────────────────────── */
+.s{padding:110px 5vw;max-width:1280px;margin:0 auto}
+.s-full{padding:110px 5vw}
+.stag{
+  font-family:var(--mono);font-size:.68rem;
+  color:var(--gold2);letter-spacing:.12em;text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;margin-bottom:14px
+}
+.stag::after{content:'';flex:0 0 24px;height:1px;background:var(--gold)}
+.sh{
+  font-family:var(--serif);font-size:clamp(2.2rem,3.5vw,3.2rem);
+  font-weight:700;line-height:1.12;letter-spacing:-.02em;margin-bottom:18px
+}
+.sh em{font-style:italic;color:var(--gold2)}
+.sp{font-size:.97rem;color:var(--dim3);line-height:1.8;font-weight:300;max-width:520px}
+
+/* ─── SERVICES ─────────────────────────── */
+#services{background:var(--ink2)}
+.srv-wrap{max-width:1280px;margin:0 auto;padding:110px 5vw}
+.srv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
+.srv-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:rgba(191,149,63,.07);
+  border:1px solid rgba(191,149,63,.07);
+  border-radius:12px;overflow:hidden
+}
+.srv{
+  background:var(--ink2);padding:40px 32px;
+  position:relative;transition:background .25s;
+}
+.srv:hover{background:var(--ink3)}
+.srv-num{
+  font-family:var(--mono);font-size:.68rem;color:var(--dim);
+  letter-spacing:.08em;margin-bottom:22px
+}
+.srv-ico{font-size:1.6rem;margin-bottom:16px}
+.srv h3{
+  font-family:var(--serif);font-size:1.22rem;font-weight:700;
+  margin-bottom:10px;color:var(--w)
+}
+.srv p{font-size:.86rem;color:var(--dim2);line-height:1.75;font-weight:300}
+.srv-arr{
+  position:absolute;right:24px;top:36px;
+  width:28px;height:28px;border:1px solid rgba(191,149,63,.2);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:.7rem;opacity:0;transition:opacity .2s
+}
+.srv:hover .srv-arr{opacity:1}
+
+/* ─── PROJECTS ─────────────────────────── */
+#projects{background:var(--ink)}
+.proj-wrap{max-width:1280px;margin:0 auto;padding:110px 5vw}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:64px;flex-wrap:wrap}
+.proj-count{
+  font-family:var(--serif);font-size:4rem;font-weight:900;
+  color:rgba(191,149,63,.1);line-height:1
+}
+
+/* FEATURED PROJECT */
+.proj-featured{
+  display:grid;grid-template-columns:1fr 1fr;
+  border:1px solid rgba(191,149,63,.14);
+  border-radius:14px;overflow:hidden;margin-bottom:20px;
+  transition:border-color .3s
+}
+.proj-featured:hover{border-color:rgba(191,149,63,.3)}
+.pf-visual{
+  background:linear-gradient(135deg,#0c0900,#1a1200);
+  display:flex;align-items:center;justify-content:center;
+  min-height:320px;position:relative;overflow:hidden
+}
+.pf-visual::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 40% 50%,rgba(191,149,63,.16),transparent 65%)
+}
+.pf-logo{
+  font-family:var(--serif);font-size:3.5rem;font-weight:900;
+  font-style:italic;z-index:1;position:relative;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.pf-body{
+  background:var(--ink3);padding:44px 40px;
+  display:flex;flex-direction:column;justify-content:center
+}
+.pf-tag{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gold2);
+  display:flex;align-items:center;gap:8px;margin-bottom:20px
+}
+.pf-tag .dot{width:6px;height:6px;background:#4ade80;border-radius:50;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.pf-body h3{
+  font-family:var(--serif);font-size:1.9rem;font-weight:700;
+  margin-bottom:14px;line-height:1.15
+}
+.pf-body h3 span{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.pf-body p{font-size:.9rem;color:var(--dim3);line-height:1.8;font-weight:300;margin-bottom:28px}
+.pf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.chip{
+  font-family:var(--mono);font-size:.63rem;letter-spacing:.06em;
+  text-transform:uppercase;padding:5px 12px;border-radius:4px;
+  background:var(--goldm);border:1px solid var(--goldb);color:var(--gold2)
+}
+.pf-link{
+  font-size:.78rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--gold2);text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:gap .2s
+}
+.pf-link:hover{gap:14px}
+
+/* PROJ GRID */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pg-card{
+  background:var(--ink3);border:1px solid rgba(191,149,63,.1);
+  border-radius:12px;overflow:hidden;transition:all .3s
+}
+.pg-card:hover{border-color:rgba(191,149,63,.28);transform:translateY(-4px)}
+.pg-thumb{
+  height:160px;display:flex;align-items:center;justify-content:center;
+  font-size:2.6rem;position:relative;overflow:hidden
+}
+.pg-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,var(--ink3) 0%,transparent 60%)
+}
+.th1{background:linear-gradient(135deg,#080d14,#0d1520)}
+.th1::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(76,150,220,.12),transparent 65%)}
+.th2{background:linear-gradient(135deg,#0a0d08,#141a0e)}
+.th2::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(76,180,100,.11),transparent 65%)}
+.th3{background:linear-gradient(135deg,#0d0810,#180d1e)}
+.th3::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(140,80,200,.12),transparent 65%)}
+.pg-body{padding:22px 22px 26px}
+.pg-status{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:8px;
+  display:flex;align-items:center;gap:6px
+}
+.status-live{color:#4ade80}.status-beta{color:var(--gold2)}
+.pg-body h4{font-family:var(--serif);font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.pg-body p{font-size:.82rem;color:var(--dim2);line-height:1.65;font-weight:300}
+
+/* ─── ABOUT ─────────────────────────── */
+#about{background:var(--ink2);border-top:1px solid rgba(191,149,63,.07)}
+.about-wrap{max-width:1280px;margin:0 auto;padding:110px 5vw}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.about-left{}
+.about-pull{
+  font-family:var(--serif);font-size:clamp(1.4rem,2.2vw,1.8rem);
+  font-weight:700;line-height:1.4;font-style:italic;
+  color:var(--gold2);border-left:2px solid var(--gold);
+  padding-left:24px;margin:32px 0
+}
+.about-body{font-size:.92rem;color:var(--dim3);line-height:1.9;font-weight:300;margin-bottom:16px}
+.about-right{}
+.abox{
+  background:var(--ink);border:1px solid rgba(191,149,63,.12);
+  border-radius:12px;padding:32px;margin-bottom:16px;
+  display:flex;align-items:flex-start;gap:20px;transition:border-color .25s
+}
+.abox:hover{border-color:rgba(191,149,63,.28)}
+.abox-ico{
+  width:40px;height:40px;flex-shrink:0;
+  background:var(--goldm);border:1px solid var(--goldb);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem
+}
+.abox-txt h5{font-family:var(--sans);font-size:.88rem;font-weight:600;margin-bottom:5px;color:var(--w)}
+.abox-txt p{font-size:.82rem;color:var(--dim2);line-height:1.65;font-weight:300}
+.about-nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(191,149,63,.08);border-radius:10px;overflow:hidden;margin-top:24px}
+.an{background:var(--ink);padding:24px 20px;text-align:center}
+.an-n{
+  font-family:var(--serif);font-size:2rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.an-l{font-size:.75rem;color:var(--dim2);margin-top:4px;font-weight:300}
+
+/* ─── PROCESS ─────────────────────────── */
+#process{background:var(--ink)}
+.proc-wrap{max-width:1280px;margin:0 auto;padding:110px 5vw}
+.proc-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin-top:64px;position:relative
+}
+.proc-steps::before{
+  content:'';position:absolute;
+  top:28px;left:calc(12.5% + 20px);right:calc(12.5% + 20px);
+  height:1px;background:linear-gradient(90deg,transparent,var(--goldb),var(--gold2),var(--goldb),transparent)
+}
+.pstep{padding:0 16px;text-align:center}
+.ps-n{
+  width:56px;height:56px;margin:0 auto 24px;
+  background:var(--ink2);border:1px solid var(--goldb);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--gold2);
+  position:relative;z-index:1
+}
+.pstep h4{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:10px}
+.pstep p{font-size:.82rem;color:var(--dim2);line-height:1.7;font-weight:300}
+
+/* ─── TESTIMONIALS ─────────────────────────── */
+#testimonials{background:var(--ink2);border-top:1px solid rgba(191,149,63,.07)}
+.test-wrap{max-width:1280px;margin:0 auto;padding:110px 5vw}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.tcard{
+  background:var(--ink);border:1px solid rgba(191,149,63,.1);
+  border-radius:12px;padding:32px;transition:border-color .25s
+}
+.tcard:hover{border-color:rgba(191,149,63,.25)}
+.tcard-q{
+  font-family:var(--serif);font-size:1rem;line-height:1.75;
+  color:var(--dim3);font-style:italic;margin-bottom:24px;font-weight:400
+}
+.tcard-mark{
+  font-family:var(--serif);font-size:3rem;font-weight:700;
+  color:var(--gold);line-height:.6;opacity:.25;margin-bottom:16px;display:block
+}
+.tcard-who{display:flex;align-items:center;gap:12px}
+.tcard-av{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#7a5c20);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:700;color:var(--ink)
+}
+.tcard-name{font-size:.82rem;font-weight:600;color:var(--w)}
+.tcard-role{font-size:.75rem;color:var(--dim);font-weight:300}
+
+/* ─── CTA ─────────────────────────── */
+#cta{
+  background:var(--ink);
+  border-top:1px solid rgba(191,149,63,.08);
+  text-align:center;padding:120px 5vw
+}
+.cta-inner{max-width:680px;margin:0 auto}
+.cta-inner .stag{justify-content:center}
+.cta-inner .sh{font-size:clamp(2.4rem,4vw,3.6rem)}
+.cta-inner .sp{margin:0 auto 48px;max-width:460px}
+.cta-email{
+  display:inline-block;
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;
+  color:var(--gold2);text-decoration:none;
+  border-bottom:1px solid var(--goldb2);padding-bottom:3px;
+  transition:border-color .2s,color .2s;margin-top:32px
+}
+.cta-email:hover{color:var(--gold3);border-color:var(--gold3)}
+.cta-or{font-size:.78rem;color:var(--dim);margin:20px 0;letter-spacing:.06em}
+
+/* ─── FOOTER ─────────────────────────── */
+footer{
+  background:var(--ink2);
+  border-top:1px solid rgba(191,149,63,.1);
+  padding:64px 5vw 36px
+}
+.ft{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;margin-bottom:52px}
+.ft-brand .logo2{
+  font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--w)
+}
+.ft-brand .logo2 em{color:var(--gold);font-style:normal}
+.ft-brand p{font-size:.82rem;color:var(--dim);line-height:1.8;font-weight:300;max-width:240px;margin-top:12px}
+.ft-col h6{
+  font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gold2);margin-bottom:18px
+}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft-col a{font-size:.84rem;color:var(--dim2);text-decoration:none;transition:color .2s;font-weight:300}
+.ft-col a:hover{color:var(--gold2)}
+.ft-bot{
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid rgba(191,149,63,.08);padding-top:28px;flex-wrap:wrap;gap:16px
+}
+.ft-bot p{font-size:.78rem;color:var(--dim)}
+.ft-soc{display:flex;gap:10px}
+.fsoc{
+  width:34px;height:34px;border:1px solid rgba(191,149,63,.15);
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;color:var(--dim2);text-decoration:none;transition:all .2s
+}
+.fsoc:hover{border-color:var(--gold2);color:var(--gold2);background:var(--goldm)}
+
+/* ─── REVEAL ─────────────────────────── */
+.r{opacity:0;transform:translateY(30px);transition:opacity .75s ease,transform .75s ease}
+.r.on{opacity:1;transform:none}
+.r2{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.r2.on{opacity:1;transform:none}
+
+/* ─── RESPONSIVE ─────────────────────────── */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:48px}
+  .hero-right{display:none}
+  .srv-grid{grid-template-columns:repeat(2,1fr)}
+  .proj-featured{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .proc-steps{grid-template-columns:repeat(2,1fr);gap:40px}
+  .proc-steps::before{display:none}
+  .test-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav{display:none}
+  .srv-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .about-nums{grid-template-columns:1fr 1fr}
+  #cur,#cur2{display:none}
+  body{cursor:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- HEADER -->
+<header>
+  <a class="hlogo" href="#">Jhinx<em>.</em><sup>®</sup></a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#projects">Work</a>
+    <a href="#about">Company</a>
+    <a href="#process">Process</a>
+  </nav>
+  <a href="#cta" class="hcta">Let's Talk</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-line"></div>
+  <div class="hero-line2"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow r">Software &amp; Technology Company</div>
+      <h1 class="r">We Don't Just<br/>Ship Code —<br/>We Build <span class="g">Futures.</span></h1>
+      <p class="hero-sub r">Jhinx Digital Limited is a technology company that turns ambitious ideas into polished mobile apps, scalable platforms, and digital products that people actually love to use.</p>
+      <div class="hero-btns r">
+        <a href="#projects" class="btn-g">See Our Work →</a>
+        <a href="#cta" class="btn-o">Start a Project</a>
+      </div>
+    </div>
+    <div class="hero-right r">
+      <div class="hero-card">
+        <div class="hc-label">Performance Overview</div>
+        <div class="hc-stat">
+          <div class="hc-n">50+</div>
+          <div class="hc-d">Products shipped across 12 countries</div>
+        </div>
+        <div class="hc-stat">
+          <div class="hc-n">98%</div>
+          <div class="hc-d">Client satisfaction rate, consistently</div>
+        </div>
+        <div class="hc-stat">
+          <div class="hc-n">∞</div>
+          <div class="hc-d">Ambition. Zero compromise on quality.</div>
+        </div>
+      </div>
+      <div class="hero-since">Est. — Jhinx Digital Limited</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Mobile Development<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fintech Solutions<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Web Platforms<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cloud Architecture<span class="marquee-dot"></span></span>
+    <span class="marquee-item">UI/UX Design<span class="marquee-dot"></span></span>
+    <span class="marquee-item">AI & Automation<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cybersecurity<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Product Strategy<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Mobile Development<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fintech Solutions<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Web Platforms<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cloud Architecture<span class="marquee-dot"></span></span>
+    <span class="marquee-item">UI/UX Design<span class="marquee-dot"></span></span>
+    <span class="marquee-item">AI & Automation<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cybersecurity<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Product Strategy<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="srv-wrap">
+  <div class="srv-top r">
+    <div>
+      <div class="stag">What we do</div>
+      <h2 class="sh">Six disciplines.<br/>One <em>obsession</em> — quality.</h2>
+    </div>
+    <p class="sp">We're builders before anything else. Whether it's a payments app or a cloud backend, we care about the craft at every layer.</p>
+  </div>
+  <div class="srv-grid r">
+    <div class="srv">
+      <div class="srv-num">01</div>
+      <div class="srv-ico">📱</div>
+      <h3>Mobile Development</h3>
+      <p>iOS, Android, and cross-platform apps built with React Native and Flutter. Fast, polished, and built to retain users.</p>
+      <div class="srv-arr">↗</div>
+    </div>
+    <div class="srv">
+      <div class="srv-num">02</div>
+      <div class="srv-ico">🌐</div>
+      <h3>Web Engineering</h3>
+      <p>Web apps, SaaS dashboards, and marketing platforms. We write clean code, ship on schedule, and don't cut corners.</p>
+      <div class="srv-arr">↗</div>
+    </div>
+    <div class="srv">
+      <div class="srv-num">03</div>
+      <div class="srv-ico">☁️</div>
+      <h3>Cloud & Backend</h3>
+      <p>APIs, microservices, and infrastructure on AWS, GCP, or Azure — architected to handle millions of users without breaking a sweat.</p>
+      <div class="srv-arr">↗</div>
+    </div>
+    <div class="srv">
+      <div class="srv-num">04</div>
+      <div class="srv-ico">🎨</div>
+      <h3>Product Design</h3>
+      <p>We design with intention. Research, wireframes, prototypes, and systems that feel obvious to users — even when they were hard to make.</p>
+      <div class="srv-arr">↗</div>
+    </div>
+    <div class="srv">
+      <div class="srv-num">05</div>
+      <div class="srv-ico">🤖</div>
+      <h3>AI & Automation</h3>
+      <p>Machine learning pipelines, intelligent features, and workflow automation that make your products smarter over time.</p>
+      <div class="srv-arr">↗</div>
+    </div>
+    <div class="srv">
+      <div class="srv-num">06</div>
+      <div class="srv-ico">🔐</div>
+      <h3>Security & QA</h3>
+      <p>Penetration testing, security audits, and a QA process so thorough your users will never notice we were there.</p>
+      <div class="srv-arr">↗</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="proj-wrap">
+  <div class="proj-head r">
+    <div>
+      <div class="stag">Our work</div>
+      <h2 class="sh">Products we've<br/>put into the world.</h2>
+    </div>
+    <div class="proj-count">04</div>
+  </div>
+
+  <!-- FEATURED: JhinxPay -->
+  <div class="proj-featured r">
+    <div class="pf-visual">
+      <div class="pf-logo">JhinxPay</div>
+    </div>
+    <div class="pf-body">
+      <div class="pf-tag"><span class="dot" style="width:6px;height:6px;background:#4ade80;border-radius:50%;display:inline-block"></span> Live — Flagship Product</div>
+      <h3><span>JhinxPay</span> — Digital Payments, Reimagined</h3>
+      <p>A fast, secure payments platform that lets individuals and businesses send money, pay bills, and manage finances across borders. Built for the African market with global ambitions — JhinxPay handles millions in transactions with zero-downtime infrastructure.</p>
+      <div class="pf-chips">
+        <span class="chip">Fintech</span>
+        <span class="chip">iOS & Android</span>
+        <span class="chip">Real-time Payments</span>
+        <span class="chip">Bank-grade Security</span>
+      </div>
+      <a href="#" class="pf-link">View Case Study →</a>
+    </div>
+  </div>
+
+  <!-- OTHER PROJECTS -->
+  <div class="proj-grid r">
+    <div class="pg-card">
+      <div class="pg-thumb th1">
+        <span style="position:relative;z-index:1">🔗</span>
+      </div>
+      <div class="pg-body">
+        <div class="pg-status"><span class="status-beta">◆ Beta</span></div>
+        <h4>JhinxConnect</h4>
+        <p>A professional network for tech talent, founders, and investors in emerging markets. Think LinkedIn, built for where growth actually happens.</p>
+      </div>
+    </div>
+    <div class="pg-card">
+      <div class="pg-thumb th2">
+        <span style="position:relative;z-index:1">🛍️</span>
+      </div>
+      <div class="pg-body">
+        <div class="pg-status"><span class="status-live">● Live</span></div>
+        <h4>JhinxStore</h4>
+        <p>A full e-commerce engine for SMEs — inventory, orders, analytics, and delivery integrations, all in one mobile-first platform.</p>
+      </div>
+    </div>
+    <div class="pg-card">
+      <div class="pg-thumb th3">
+        <span style="position:relative;z-index:1">📊</span>
+      </div>
+      <div class="pg-body">
+        <div class="pg-status"><span class="status-beta">◆ Beta</span></div>
+        <h4>JhinxTrack</h4>
+        <p>Business analytics for founders who don't have time to dig through spreadsheets. Real-time KPIs, AI-powered insights, zero noise.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="about-wrap">
+  <div class="about-grid">
+    <div class="about-left r">
+      <div class="stag">Who we are</div>
+      <h2 class="sh">A company that takes<br/>the work <em>seriously.</em></h2>
+      <div class="about-pull">"We don't chase trends. We focus on solving real problems for real people — and we take our time doing it right."</div>
+      <p class="about-body">Jhinx Digital Limited was built on a simple conviction: that great software changes lives. We're a tight team of engineers, designers, and strategists who care deeply about craft, communication, and outcomes.</p>
+      <p class="about-body">We work with startups finding product-market fit, scale-ups needing a reliable tech partner, and enterprises modernising legacy systems. Whatever the stage — we show up fully.</p>
+    </div>
+    <div class="about-right r">
+      <div class="abox">
+        <div class="abox-ico">⚡</div>
+        <div class="abox-txt">
+          <h5>Speed without sacrifice</h5>
+          <p>Agile sprints keep projects moving. Daily standups, weekly demos, and a bias toward shipping — but never at the expense of quality.</p>
+        </div>
+      </div>
+      <div class="abox">
+        <div class="abox-ico">🌍</div>
+        <div class="abox-txt">
+          <h5>Globally minded, locally grounded</h5>
+          <p>Our team spans time zones and our products serve users across continents — but we never lose sight of local context and nuance.</p>
+        </div>
+      </div>
+      <div class="abox">
+        <div class="abox-ico">🤝</div>
+        <div class="abox-txt">
+          <h5>Partners, not vendors</h5>
+          <p>We embed in your process, challenge assumptions, and treat your product like our own. Long-term relationships over quick engagements.</p>
+        </div>
+      </div>
+      <div class="about-nums">
+        <div class="an"><div class="an-n">50+</div><div class="an-l">Products delivered</div></div>
+        <div class="an"><div class="an-n">12+</div><div class="an-l">Countries reached</div></div>
+        <div class="an"><div class="an-n">98%</div><div class="an-l">Retention rate</div></div>
+        <div class="an"><div class="an-n">5★</div><div class="an-l">Average rating</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+<div class="proc-wrap">
+  <div class="r" style="text-align:center">
+    <div class="stag" style="justify-content:center">How we work</div>
+    <h2 class="sh" style="text-align:center">No surprises.<br/>Just <em>results.</em></h2>
+    <p class="sp" style="margin:0 auto;text-align:center">A four-stage process refined across dozens of projects — transparent, collaborative, and built around your goals.</p>
+  </div>
+  <div class="proc-steps r">
+    <div class="pstep">
+      <div class="ps-n">01</div>
+      <h4>Discovery</h4>
+      <p>We dig into your business, users, and competitors to understand what actually needs building — and why.</p>
+    </div>
+    <div class="pstep">
+      <div class="ps-n">02</div>
+      <h4>Design</h4>
+      <p>High-fidelity prototypes and design systems, validated with real users before a single line of production code is written.</p>
+    </div>
+    <div class="pstep">
+      <div class="ps-n">03</div>
+      <h4>Build</h4>
+      <p>Focused sprints, clean code, continuous testing. You see progress every week — not just at the end.</p>
+    </div>
+    <div class="pstep">
+      <div class="ps-n">04</div>
+      <h4>Launch & Scale</h4>
+      <p>We don't hand over the keys and walk away. We monitor, iterate, and grow with you post-launch.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+<div class="test-wrap">
+  <div class="r">
+    <div class="stag">What clients say</div>
+    <h2 class="sh">Don't take our<br/>word for <em>it.</em></h2>
+  </div>
+  <div class="test-grid r">
+    <div class="tcard">
+      <span class="tcard-mark">"</span>
+      <p class="tcard-q">Working with Jhinx Digital felt different from day one. They asked the hard questions before writing a single line of code. The product they delivered was better than what we imagined.</p>
+      <div class="tcard-who">
+        <div class="tcard-av">AK</div>
+        <div><div class="tcard-name">Amara K.</div><div class="tcard-role">Co-founder, FinStart Lagos</div></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <span class="tcard-mark">"</span>
+      <p class="tcard-q">The JhinxPay integration was seamless. Their backend team handled a complex payments architecture with the kind of precision and calm you rarely find. Highly recommend.</p>
+      <div class="tcard-who">
+        <div class="tcard-av">DO</div>
+        <div><div class="tcard-name">David O.</div><div class="tcard-role">CTO, RetailEdge Africa</div></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <span class="tcard-mark">"</span>
+      <p class="tcard-q">We went from zero to a fully launched app in 14 weeks. The design is gorgeous, the engineering is solid, and our users love it. Jhinx Digital is now our permanent tech partner.</p>
+      <div class="tcard-who">
+        <div class="tcard-av">FN</div>
+        <div><div class="tcard-name">Fatima N.</div><div class="tcard-role">CEO, Nomad Commerce</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="stag r">Get in touch</div>
+    <h2 class="sh r">Got an idea?<br/>Let's make it <em>real.</em></h2>
+    <p class="sp r">Tell us what you're building. We'll tell you how we can help — honestly, without the sales pitch.</p>
+    <div class="r">
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:24px">
+        <a href="#" class="btn-g">Start a Project</a>
+        <a href="#" class="btn-o">Schedule a Call</a>
+      </div>
+      <div class="cta-or">or reach us directly at</div>
+      <a href="mailto:hello@jhinxdigitallimited.com" class="cta-email">hello@jhinxdigitallimited.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="ft-brand">
+      <div class="logo2">Jhinx<em>.</em></div>
+      <p>Software & technology that earns its place in the world. Built with care, shipped with confidence.</p>
+    </div>
+    <div class="ft-col">
+      <h6>Services</h6>
+      <ul>
+        <li><a href="#">Mobile Apps</a></li>
+        <li><a href="#">Web Engineering</a></li>
+        <li><a href="#">Cloud & Backend</a></li>
+        <li><a href="#">Product Design</a></li>
+        <li><a href="#">AI & Automation</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h6>Products</h6>
+      <ul>
+        <li><a href="#">JhinxPay</a></li>
+        <li><a href="#">JhinxConnect</a></li>
+        <li><a href="#">JhinxStore</a></li>
+        <li><a href="#">JhinxTrack</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h6>Company</h6>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2026 Jhinx Digital Limited. All rights reserved. jhinxdigitallimited.com</p>
+    <div class="ft-soc">
+      <a class="fsoc" href="#" title="LinkedIn">in</a>
+      <a class="fsoc" href="#" title="X">𝕏</a>
+      <a class="fsoc" href="#" title="GitHub">gh</a>
+      <a class="fsoc" href="#" title="Instagram">ig</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cur = document.getElementById('cur');
+const cur2 = document.getElementById('cur2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+(function loop(){
+  cx+=(mx-cx)*.12;cy+=(my-cy)*.12;
+  cur2.style.left=cx+'px';cur2.style.top=cy+'px';
+  requestAnimationFrame(loop);
+})();
+document.addEventListener('mousedown',()=>cur.classList.add('click'));
+document.addEventListener('mouseup',()=>cur.classList.remove('click'));
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur2.classList.add('hover')});
+  el.addEventListener('mouseleave',()=>{cur2.classList.remove('hover')});
+});
+
+// Scroll reveal
+const revEls = document.querySelectorAll('.r,.r2');
+const ro = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('on'), i*70);
+      ro.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+revEls.forEach(el=>ro.observe(el));
+
+// Nav highlight
+const secs = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('nav a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-100) cur=s.id; });
+  navAs.forEach(a=>{ a.style.color=a.getAttribute('href')==='#'+cur?'var(--gold2)':''; });
+});
+</script>
+</body>
+</html>
